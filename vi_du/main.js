@@ -167,7 +167,7 @@ function drawTuiDo(el, tt) {
       const items = Object.entries(tt.state().run.nhanVat.tuiDo);
       if (!items.length) el.append('Túi trống.');
       items.forEach(([id, so]) => {
-        const tile = kit.itemTile({ id, onClick: () => { selected = selected === id ? null : id;} });
+        const tile = kit.itemTile({ id, onClick: () => { selected = selected === id ? null : id;draw();} });
         const hang = row(tile);
         if (selected === id) {
           const tui = tt.state().run.nhanVat.tuiDo;
