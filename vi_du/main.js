@@ -121,7 +121,6 @@ function drawTuiDo(el, tt) {
     return d;
   };
 
-  const items = Object.entries(tt.state().run.nhanVat.tuiDo);
   let selected = null; // id vật đang chọn, hiện stepper cạnh ô đó
 
   const draw = () => {
@@ -159,37 +158,33 @@ function drawTuiDo(el, tt) {
         });
       },
     });
-    el.append(row(addItem));
 
-    el.append(row(kit.button({
-      text: 'Thêm vật',
-      kind: 'nho',
-      onClick: () => {
-        const tui = tt.state().run.nhanVat.tuiDo;
-        if(foundItem !== '') tui[foundItem] = (tui[foundItem] ?? 0) + 1;
-        foundItem = '';
-        addItem.value = ''; // xóa ô tìm (nếu kit.input hỗ trợ set value)
-        draw();
-      },
-    })));
-    if (!items.length) el.append('Túi trống.');
-    items.forEach(([id, so]) => {
-      const tile = kit.itemTile({ id, onClick: () => { selected = selected === id ? null : id; draw(); } });
-      const hang = row(tile);
-      if (selected === id) {
-        const tui = tt.state().run.nhanVat.tuiDo;
-        // Stepper hiện ngay cạnh vật đang chọn, đổi số lượng trực tiếp
-        hang.append(kit.stepper({
-          value: tui[id], max: 999999, step: 10,
-          onChange: (v) => {
-            tui[id] = v;
-            if (v <= 0) { delete tui[id]; selected = null; }
-            draw();
-          },
-        }));
-      }
-      el.append(hang);
-    });
+    const refresh = kit.button({ text: 'Làm mới', kind: 'nho', onClick: () => draw() });
+
+    el.append(row(addItem, refresh));
+
+    const showItems = () => {
+      const items = Object.entries(tt.state().run.nhanVat.tuiDo);
+      if (!items.length) el.append('Túi trống.');
+      items.forEach(([id, so]) => {
+        const tile = kit.itemTile({ id, onClick: () => { selected = selected === id ? null : id;} });
+        const hang = row(tile);
+        if (selected === id) {
+          const tui = tt.state().run.nhanVat.tuiDo;
+          // Stepper hiện ngay cạnh vật đang chọn, đổi số lượng trực tiếp
+          hang.append(kit.stepper({
+            value: tui[id], max: 999999, step: 100,
+            onChange: (v) => {
+              tui[id] = v;
+              if (v <= 0) { delete tui[id]; selected = null; }
+              draw();
+            },
+          }));
+        }
+        el.append(hang);
+      });
+    }
+    showItems();
   };
   draw();
   return tt.subscribe(draw);
