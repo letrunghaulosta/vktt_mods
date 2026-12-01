@@ -8,6 +8,31 @@
     // Pha boot: móc, modifier, hiệu ứng / điều kiện mới, hành động. Vd. linh thạch rơi thêm 10%:
     // mod.modify('dropChance', (input) => input.value * 1.1);
     mod.log('boot, tùy chọn:', mod.options);
+    /*
+  | `social.TALK_AFFINITY` | `1` | Hảo cảm mỗi lần trò chuyện. |
+  | `social.TALK_AFFINITY_PER_YEAR` | `3` | Hảo cảm tối đa từ trò chuyện với một người trong một năm. |
+  | `social.FERTILE_MAX_AGE_RATIO` | `0.4` | Người mẹ còn sinh nở được khi tuổi không quá phần này thọ nguyên cảnh giới của chính họ (Phàm Nhân 28, Luyện Khí 48, Trúc Cơ 112…); cưới muộn thì khó có con. Tăng: mẹ lớn tuổi hơn vẫn có con. |
+  | `social.SO_BANG_HUU_TOI_DA` | `5` | Tối đa bằng hữu (kể cả tri kỷ, kết nghĩa). |
+  | `social.SMALLTALK_AFFINITY` | `5` | Người chỉ mới trò chuyện (hảo cảm dưới mức này, không dấu khác) bị dọn trước tiên khi save vượt `NPC_LIVE_CAP`. |
+  | `social.NAM_DONG_HANH` | `5` | Bạn đồng hành mặc định theo người chơi chừng này năm. |
+  | `social.SOCIAL_GIFT_CEIL` | `40` | Người chưa thân (người lạ, quen biết, đối thủ): trò chuyện và quà chỉ đẩy hảo cảm tới mức này (gdd 66 §4.4 b); trên đó phải bằng việc, không bằng lễ. |
+  | `social.ACQUAINT_TRACK_MIN_AFFINITY` | `40` | Người Quen biết / Đối thủ có hảo cảm từ mức này được ghim dấu bản đồ và hỏi thăm ở tiệm như bằng hữu (gdd 64 §2.1, §2.3), để khỏi lạc người đang làm quen. |
+  | `social.BEFRIEND_MIN_AFFINITY` | `60` | Nút Kết giao (gdd 66 §4.4 c): cần hảo cảm từ mức này. |
+  | `social.BEFRIEND_MIN_YEARS` | `5` | Nút Kết giao: quen từ chừng này năm (tính từ lần đầu gặp). |
+  | `social.BEFRIEND_MAX_GAP` | `1` | Nút Kết giao: chênh tối đa chừng này đại cảnh giới, hai phía. |
+  | `social.CONFESS_COOLDOWN_YEARS` | `5` | Nút Tỏ lòng (gdd 66 §4.4 d): trượt thì chờ chừng này năm mới tỏ lại với cùng một người. |
+  | `social.DEBATE_COOLDOWN_YEARS` | `3` | Luận đạo: mỗi người một lần trong chừng này năm (2026-11-25 hạ 10 → 3; trần chung `DEBATE_PER_BEAT` đã chặn cày nhiều người). |
+  | `social.DEBATE_PER_BEAT` | `2` | Luận đạo: tổng số lần tối đa mỗi nhịp (5 năm), tính chung mọi người. |
+  | `social.DEBATE_YEARS` | `0.5` | Luận đạo: tốn chừng này năm. |
+  | `encounter.BEAT_YEARS` | `5` | Một nhịp thời gian là chừng này năm; mỗi nhịp node hết hạn, Đạo Diễn bù node, ghi nợ biến cố, nhân quả nở. Tăng: thế giới đổi chậm hơn theo năm. |
+    factionLife.OUTCOME_MARRIAGE
+    natal.NATAL_DEVOUR_PER_YEAR 
+    nurture.TAKE_BACK_SOON_YEARS
+    path.DUAL_COOLDOWN
+  */
+    mod.setBalance({ 'social.TALK_AFFINITY': 25, 'social.TALK_AFFINITY_PER_YEAR': 100, 'social.FERTILE_MAX_AGE_RATIO': 1, 
+      'social.SO_BANG_HUU_TOI_DA': 1000, 'social.BEFRIEND_MIN_YEARS': 0, 'social.SOCIAL_GIFT_CEIL': 100,
+      'social.BEFRIEND_MIN_YEARS': 0, 'social.CONFESS_COOLDOWN_YEARS': 0});
   },
   ready(tt, mod) {
     if (mod.options.chao) tt.ui.toast('Mod Mẫu đã nạp');
