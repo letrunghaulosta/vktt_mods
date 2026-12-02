@@ -34,6 +34,7 @@
     mod.setBalance({ 'social.TALK_AFFINITY': 25, 'social.TALK_AFFINITY_PER_YEAR': 100, 'social.FERTILE_MAX_AGE_RATIO': 1, 
       'social.SO_BANG_HUU_TOI_DA': 1000, 'social.BEFRIEND_MIN_YEARS': 0, 'social.SOCIAL_GIFT_CEIL': 100,
       'social.BEFRIEND_MIN_YEARS': 0, 'social.CONFESS_COOLDOWN_YEARS': 0, 'admin.MARRIAGE_FADE':0});
+    tt.core["balance/family"].CONCEIVE_CHANCE.forEach((v, i) => tt.core["balance/family"].CONCEIVE_CHANCE[i] = 1);
   },
   ready(tt, mod) {
     if (mod.options.chao) tt.ui.toast('Mod Mẫu đã nạp');
