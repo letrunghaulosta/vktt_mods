@@ -29,10 +29,11 @@
     natal.NATAL_DEVOUR_PER_YEAR 
     nurture.TAKE_BACK_SOON_YEARS
     path.DUAL_COOLDOWN
+|   `admin.MARRIAGE_FADE` | `20` | Nhạt dần: năm không còn cặp nào thì về trung lập. Bỏ hôn ước: Uy danh −, đạo lữ / người gả hảo cảm −, xác suất bỏ về nhà. |
   */
     mod.setBalance({ 'social.TALK_AFFINITY': 25, 'social.TALK_AFFINITY_PER_YEAR': 100, 'social.FERTILE_MAX_AGE_RATIO': 1, 
       'social.SO_BANG_HUU_TOI_DA': 1000, 'social.BEFRIEND_MIN_YEARS': 0, 'social.SOCIAL_GIFT_CEIL': 100,
-      'social.BEFRIEND_MIN_YEARS': 0, 'social.CONFESS_COOLDOWN_YEARS': 0});
+      'social.BEFRIEND_MIN_YEARS': 0, 'social.CONFESS_COOLDOWN_YEARS': 0, 'admin.MARRIAGE_FADE':0});
   },
   ready(tt, mod) {
     if (mod.options.chao) tt.ui.toast('Mod Mẫu đã nạp');
